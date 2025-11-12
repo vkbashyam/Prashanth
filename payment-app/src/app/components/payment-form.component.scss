@@ -1,0 +1,411 @@
+.payment-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.payment-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  padding: 40px;
+  max-width: 500px;
+  width: 100%;
+  animation: slideUp 0.4s ease-out;
+
+  h1 {
+    color: #333;
+    margin: 0 0 10px;
+    font-size: 28px;
+    font-weight: 600;
+  }
+
+  .subtitle {
+    color: #666;
+    margin: 0 0 30px;
+    font-size: 14px;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Alerts
+.alert {
+  margin-bottom: 25px;
+  padding: 15px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: slideDown 0.3s ease-out;
+
+  &.alert-success {
+    background-color: #e8f5e9;
+    border: 1px solid #c8e6c9;
+
+    .alert-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+
+      h3 {
+        margin: 0;
+        color: #2e7d32;
+        font-size: 14px;
+      }
+
+      p {
+        margin: 4px 0 0;
+        color: #558b2f;
+        font-size: 12px;
+      }
+    }
+
+    .icon-check {
+      color: #4caf50;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+  }
+
+  &.alert-error {
+    background-color: #ffebee;
+    border: 1px solid #ffcdd2;
+
+    .alert-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+
+      h3 {
+        margin: 0;
+        color: #c62828;
+        font-size: 14px;
+      }
+
+      p {
+        margin: 4px 0 0;
+        color: #d32f2f;
+        font-size: 12px;
+      }
+    }
+
+    .icon-error {
+      color: #f44336;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+  }
+
+  .btn-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 10px;
+    opacity: 0.6;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Form
+.payment-form {
+  .form-section {
+    margin-bottom: 30px;
+
+    h2 {
+      font-size: 16px;
+      color: #333;
+      margin: 0 0 15px;
+      font-weight: 500;
+      border-bottom: 2px solid #f0f0f0;
+      padding-bottom: 10px;
+    }
+  }
+}
+
+.form-group {
+  margin-bottom: 20px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .currency-symbol {
+    position: absolute;
+    left: 15px;
+    color: #999;
+    font-weight: 600;
+    pointer-events: none;
+  }
+
+  input {
+    padding-left: 35px;
+  }
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  font-family: inherit;
+
+  &:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+
+  &.is-invalid {
+    border-color: #f44336;
+    background-color: #ffebee;
+  }
+
+  &:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+.error-message {
+  margin-top: 6px;
+  color: #f44336;
+  font-size: 12px;
+  animation: fadeIn 0.2s ease-out;
+
+  span {
+    display: block;
+
+    &:not(:last-child) {
+      margin-bottom: 4px;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// Amount Summary
+.amount-summary {
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  padding: 15px;
+  margin: 25px 0;
+  border-left: 4px solid #667eea;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 14px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  span {
+    &:first-child {
+      color: #666;
+      font-weight: 500;
+    }
+
+    &.summary-amount {
+      color: #667eea;
+      font-weight: 600;
+      font-size: 16px;
+    }
+  }
+}
+
+// Buttons
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+
+    &:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    &:not(:disabled):active {
+      transform: translateY(0);
+    }
+
+    .icon-lock {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  &.btn-secondary {
+    background-color: #e0e0e0;
+    color: #333;
+
+    &:not(:disabled):hover {
+      background-color: #d0d0d0;
+    }
+  }
+
+  .btn-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .spinner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .spinner-circle {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Security Notice
+.security-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 12px;
+  background-color: #e3f2fd;
+  border-radius: 6px;
+  color: #1976d2;
+  font-size: 12px;
+
+  .icon-shield {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.4;
+  }
+}
+
+// Responsive
+@media (max-width: 480px) {
+  .payment-card {
+    padding: 25px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    &.btn-secondary {
+      display: none;
+    }
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+}

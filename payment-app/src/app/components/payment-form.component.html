@@ -1,0 +1,193 @@
+<div class="payment-container">
+  <div class="payment-card">
+    <h1>Payment Gateway</h1>
+    <p class="subtitle">Enter payment details and complete your transaction</p>
+
+    <!-- Success Message -->
+    <div *ngIf="paymentSuccess" class="alert alert-success">
+      <div class="alert-content">
+        <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <div>
+          <h3>Payment Successful!</h3>
+          <p>Transaction ID: <strong>{{ transactionId }}</strong></p>
+        </div>
+      </div>
+      <button class="btn-close" (click)="closeSuccessMessage()">×</button>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="paymentError" class="alert alert-error">
+      <div class="alert-content">
+        <svg class="icon-error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <div>
+          <h3>Payment Failed</h3>
+          <p>{{ paymentError }}</p>
+        </div>
+      </div>
+      <button class="btn-close" (click)="paymentError = ''">×</button>
+    </div>
+
+    <!-- Payment Form -->
+    <form [formGroup]="paymentForm" (ngSubmit)="onPaymentSubmit()" class="payment-form">
+      <!-- Amount Section -->
+      <div class="form-section">
+        <h2>Amount Details</h2>
+        
+        <div class="form-group">
+          <label for="amount" class="form-label">Amount *</label>
+          <div class="input-wrapper">
+            <span class="currency-symbol">$</span>
+            <input
+              id="amount"
+              type="number"
+              formControlName="amount"
+              class="form-control"
+              placeholder="0.00"
+              step="0.01"
+              min="0"
+              [class.is-invalid]="paymentForm.get('amount')?.invalid && paymentForm.get('amount')?.touched"
+            />
+          </div>
+          <div *ngIf="paymentForm.get('amount')?.invalid && paymentForm.get('amount')?.touched" class="error-message">
+            <span *ngIf="paymentForm.get('amount')?.errors?.['required']">Amount is required</span>
+            <span *ngIf="paymentForm.get('amount')?.errors?.['min']">Amount must be greater than 0</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="currency" class="form-label">Currency</label>
+          <select
+            id="currency"
+            formControlName="currency"
+            class="form-control"
+          >
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="CAD">CAD ($)</option>
+            <option value="AUD">AUD ($)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="details" class="form-label">Payment Details *</label>
+          <textarea
+            id="details"
+            formControlName="details"
+            class="form-control"
+            placeholder="Enter payment description or invoice details"
+            rows="3"
+            [class.is-invalid]="paymentForm.get('details')?.invalid && paymentForm.get('details')?.touched"
+          ></textarea>
+          <div *ngIf="paymentForm.get('details')?.invalid && paymentForm.get('details')?.touched" class="error-message">
+            <span *ngIf="paymentForm.get('details')?.errors?.['required']">Details are required</span>
+            <span *ngIf="paymentForm.get('details')?.errors?.['minlength']">Details must be at least 5 characters</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Information Section -->
+      <div class="form-section">
+        <h2>Customer Information</h2>
+        
+        <div class="form-group">
+          <label for="customerName" class="form-label">Full Name *</label>
+          <input
+            id="customerName"
+            type="text"
+            formControlName="customerName"
+            class="form-control"
+            placeholder="John Doe"
+            [class.is-invalid]="paymentForm.get('customerName')?.invalid && paymentForm.get('customerName')?.touched"
+          />
+          <div *ngIf="paymentForm.get('customerName')?.invalid && paymentForm.get('customerName')?.touched" class="error-message">
+            <span *ngIf="paymentForm.get('customerName')?.errors?.['required']">Name is required</span>
+            <span *ngIf="paymentForm.get('customerName')?.errors?.['minlength']">Name must be at least 2 characters</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="customerEmail" class="form-label">Email Address *</label>
+          <input
+            id="customerEmail"
+            type="email"
+            formControlName="customerEmail"
+            class="form-control"
+            placeholder="john@example.com"
+            [class.is-invalid]="paymentForm.get('customerEmail')?.invalid && paymentForm.get('customerEmail')?.touched"
+          />
+          <div *ngIf="paymentForm.get('customerEmail')?.invalid && paymentForm.get('customerEmail')?.touched" class="error-message">
+            <span *ngIf="paymentForm.get('customerEmail')?.errors?.['required']">Email is required</span>
+            <span *ngIf="paymentForm.get('customerEmail')?.errors?.['email']">Please enter a valid email</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="orderId" class="form-label">Order ID (Optional)</label>
+          <input
+            id="orderId"
+            type="text"
+            formControlName="orderId"
+            class="form-control"
+            placeholder="Auto-generated if left blank"
+          />
+        </div>
+      </div>
+
+      <!-- Amount Summary -->
+      <div class="amount-summary">
+        <div class="summary-row">
+          <span>Amount:</span>
+          <span class="summary-amount">{{ getFormattedAmount() }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Currency:</span>
+          <span>{{ paymentForm.get('currency')?.value }}</span>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="isLoading || paymentForm.invalid"
+        >
+          <span *ngIf="!isLoading" class="btn-text">
+            <svg class="icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            Pay {{ getFormattedAmount() }}
+          </span>
+          <span *ngIf="isLoading" class="spinner">
+            <span class="spinner-circle"></span>
+            Processing...
+          </span>
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="resetForm()"
+          [disabled]="isLoading"
+        >
+          Clear
+        </button>
+      </div>
+
+      <!-- Security Notice -->
+      <div class="security-notice">
+        <svg class="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <p>Your payment information is secure and encrypted using industry-standard security protocols.</p>
+      </div>
+    </form>
+  </div>
+</div>
