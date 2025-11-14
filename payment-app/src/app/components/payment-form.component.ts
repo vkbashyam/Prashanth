@@ -159,14 +159,20 @@ export class PaymentFormComponent implements OnInit {
       currency: this.paymentForm.get('currency')?.value || 'USD',
       customerName: this.personDetails.name,
       customerEmail: this.personDetails.email,
-      orderId: undefined,
-      cardNumber: this.paymentForm.get('cardNumber')?.value || '',
-      cardExpDate: this.paymentForm.get('cardExpDate')?.value || '',
-      cardVerificationNumber: this.paymentForm.get('cardVerificationNumber')?.value || '',
-      billingAddress: this.paymentForm.get('billingAddress')?.value || '',
-      billingCity: this.paymentForm.get('billingCity')?.value || '',
-      billingState: this.paymentForm.get('billingState')?.value || '',
-      billingZip: this.paymentForm.get('billingZip')?.value || ''
+      orderId: this.generateOrderId(),
+      cardNumber: this.paymentForm.get('cardNumber')?.value,
+      cardholderName: this.personDetails.name,
+      cardExpDate: this.paymentForm.get('cardExpDate')?.value,
+      cardVerificationNumber: this.paymentForm.get('cardVerificationNumber')?.value,
+      billingAddress: this.paymentForm.get('billingAddress')?.value,
+      billingCity: this.paymentForm.get('billingCity')?.value,
+      billingState: this.paymentForm.get('billingState')?.value,
+      billingZip: this.paymentForm.get('billingZip')?.value,
+      bankName: this.paymentForm.get('bankName')?.value,
+      accountHolderName: this.personDetails.name,
+      routingNumber: this.paymentForm.get('routingNumber')?.value,
+      accountNumber: this.paymentForm.get('accountNumber')?.value,
+      accountType: this.paymentForm.get('accountType')?.value
     };
 
     this.paymentService.processOneTimePayment(paymentRequest).subscribe({
@@ -260,5 +266,12 @@ export class PaymentFormComponent implements OnInit {
    */
   canAccessStep(step: number): boolean {
     return step <= this.currentStep || this.steps[step - 2]?.completed;
+  }
+
+  /**
+   * Generate a unique order ID
+   */
+  generateOrderId(): string {
+    return 'ORD-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
   }
 }
