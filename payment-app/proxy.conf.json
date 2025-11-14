@@ -1,0 +1,11 @@
+{
+  "/api": {
+    "target": "https://connect.instamed.com",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api": "/rest"
+    },
+    "logLevel": "debug"
+  }
+}

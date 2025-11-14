@@ -1,53 +1,231 @@
-# Angular InstaMed Payment Gateway Application
+# InstaMed Payment Gateway - Angular Application
 
-A modern Angular application that integrates with the InstaMed payment gateway to securely process payments with a user-friendly payment form.
+A production-ready Angular 17 application for processing payments through the InstaMed payment gateway with support for credit card and bank account (ACH) payments.
 
 ## Features
 
-- **Secure Payment Form**: Responsive payment form with real-time validation
-- **InstaMed Integration**: One-time payment processing and payment method tokenization
-- **Amount & Details Input**: Users can specify payment amount and transaction details
-- **Customer Information**: Capture customer name and email
-- **Real-time Validation**: Form validation with error messages
-- **Loading States**: Visual feedback during payment processing
-- **Success/Error Handling**: Clear feedback on payment outcomes
-- **Mobile Responsive**: Works seamlessly on all device sizes
-- **Security**: SSL/TLS encryption and secure payment handling
+✅ **Multi-Step Payment Form** - 3-step wizard interface for guided payments
+✅ **Dual Payment Methods** - Credit card and bank account (checking/savings)
+✅ **Real-time Form Validation** - Dynamic validation based on payment method
+✅ **Smart Auto-Routing** - Automatically routes to correct InstaMed API endpoint
+✅ **Responsive Design** - Mobile-friendly on all devices
+✅ **Secure Processing** - HTTPS/TLS encryption with API key authentication
+✅ **Clear Error Handling** - User-friendly error messages
+✅ **Success Confirmation** - Transaction ID and authorization number display
+
+## Payment Methods Supported
+
+### 1. Credit Card Payment
+- **Endpoint:** `/payment/sale`
+- **Fields:** Card number, expiration, CVV, billing address
+- **Test Card:** 5424180279791732 (Exp: 05/35, CVV: 123)
+
+### 2. Bank Account Payment (ACH)
+- **Endpoint:** `/payment/ach`
+- **Account Types:** Checking or Savings
+- **Test Bank:** BANK OF AMERICA (Routing: 026009593, Account: 026009593026009593)
+
+## Quick Start
+
+### 1. Install Dependencies
+```bash
+npm install
+```
+
+### 2. Configure API Credentials
+Edit `src/app/services/instamed-payment.service.ts`:
+```typescript
+private apiKey = 'YOUR_API_KEY';
+private apiSecret = 'YOUR_API_SECRET';
+```
+
+### 3. Start Development Server
+```bash
+npm start
+```
+
+Navigate to `http://localhost:4200/`
+
+### 4. Build for Production
+```bash
+npm run build
+```
 
 ## Project Structure
 
 ```
-payment-app/
-├── src/
-│   ├── app/
-│   │   ├── components/
-│   │   │   ├── payment-form.component.ts
-│   │   │   ├── payment-form.component.html
-│   │   │   └── payment-form.component.scss
-│   │   ├── services/
-│   │   │   └── instamed-payment.service.ts
-│   │   ├── models/
-│   │   │   └── payment.model.ts
-│   │   ├── app.component.ts
-│   │   ├── app.component.html
-│   │   ├── app.module.ts
-│   │   └── app.component.scss
-│   ├── assets/
-│   ├── index.html
-│   ├── main.ts
-│   ├── polyfills.ts
-│   └── styles.scss
-├── angular.json
-├── tsconfig.json
-├── package.json
-└── README.md
+src/app/
+├── components/
+│   └── payment-form.component.ts     # Main payment form component
+├── services/
+│   └── instamed-payment.service.ts   # InstaMed API integration
+├── models/
+│   └── payment.model.ts              # TypeScript interfaces
+├── app.component.ts                  # Root component
+└── app.module.ts                     # Angular module
 ```
 
-## Prerequisites
+## Payment Flow
 
-- Node.js (v16 or higher)
-- npm (v7 or higher)
-- Angular CLI (optional, but recommended)
+```
+Step 1: Enrollment Type Selection
+   ↓
+Step 2: Payment Type Selection (Auto Pay / One Time)
+   ↓
+Step 3: Payment Details
+   ├── Choose: Credit Card or Bank Account
+   ├── Enter relevant details
+   └── Click Submit
+   ↓
+Auto-Route to Correct API Endpoint
+   ├── Card → POST /payment/sale
+   └── ACH → POST /payment/ach
+   ↓
+Process Payment & Display Result
+   ├── Success: Show Transaction ID & Authorization #
+   └── Error: Show error message
+```
+
+## API Integration
+
+### Card Payment Example
+```json
+POST /api/sale
+{
+  "Outlet": {"MerchantID": "InstaMed", "StoreID": "1", "TerminalID": "1"},
+  "Amount": 100,
+  "PaymentMethod": "Card",
+  "Card": {
+    "EntryMode": "key",
+    "CardNumber": "5424180279791732",
+    "Expiration": "05/35",
+    "CVN": "123",
+    "CardHolderName": "John Michael",
+    "CardHolderEmail": "john.michael@example.com"
+  },
+  "BillingAddress": {...},
+  "Patient": {"AccountNumber": "PID123456", "FirstName": "John", "LastName": "Michael"}
+}
+```
+
+### Bank Account Payment Example
+```json
+POST /api/ach
+{
+  "Outlet": {"MerchantID": "InstaMed", "StoreID": "1", "TerminalID": "1"},
+  "Amount": 100,
+  "PaymentMethod": "ACH",
+  "BankAccount": {
+    "BankAccountType": "Checking",
+    "BankName": "BANK OF AMERICA",
+    "AccountHolderName": "Test",
+    "RoutingNumber": "026009593",
+    "AccountNumber": "026009593026009593"
+  },
+  "Patient": {"AccountNumber": "PID123456", "FirstName": "John", "LastName": "Michael"}
+}
+```
+
+## Response Handling
+
+### Success Response
+```json
+{
+  "ResponseCode": "000",
+  "ResponseMessage": "APPROVAL",
+  "TransactionStatus": "C",
+  "TransactionID": "E8936AED682E4EC38FCBD2BE52CA82F6",
+  "AuthorizationNumber": "9A5C83"
+}
+```
+
+### Error Response
+```json
+{
+  "ResponseCode": "001",
+  "ResponseMessage": "DECLINED",
+  "TransactionStatus": "F"
+}
+```
+
+## Development
+
+### Running Tests
+```bash
+npm test
+```
+
+### Code Coverage
+```bash
+npm test -- --code-coverage
+```
+
+### Build for Production
+```bash
+npm run build
+```
+
+## Configuration
+
+### Proxy Configuration (Development)
+File: `proxy.conf.json`
+- Routes `/api/*` to `https://connect.instamed.com/rest/`
+- Enables CORS for local development
+
+### Environment Variables
+Create `.env` file:
+```
+INSTAMED_API_KEY=your_api_key
+INSTAMED_API_SECRET=your_api_secret
+API_ENV=development
+```
+
+## Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+
+## Security
+
+- ✅ HTTPS/TLS encryption
+- ✅ Bearer token authentication
+- ✅ Input validation and sanitization
+- ✅ XSS prevention
+- ✅ CSRF protection
+- ✅ No sensitive data in local storage
+
+## Documentation
+
+- **PAYMENT_METHODS.md** - Complete payment method documentation
+- **README.md** - This file
+
+## Dependencies
+
+- Angular 17
+- TypeScript 5.2
+- RxJS
+- Angular Forms
+- Angular HTTP
+
+## License
+
+Proprietary - InstaMed Payment Gateway Integration
+
+## Support
+
+For issues or questions:
+1. Check PAYMENT_METHODS.md for detailed API information
+2. Review InstaMed documentation: https://developers.instamed.com/
+3. Check browser console for error messages
+
+---
+
+**Status:** ✅ Production Ready
+**Last Updated:** November 14, 2025
+**Angular Version:** 17.0.0
+**TypeScript Version:** 5.2.2
 
 ## Installation
 

@@ -6,6 +6,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 
 import { AppComponent } from './app.component';
 import { PaymentFormComponent } from './components/payment-form.component';
+import { InstaMedPaymentService } from './services/instamed-payment.service';
 
 @NgModule({
   declarations: [
@@ -18,7 +19,7 @@ import { PaymentFormComponent } from './components/payment-form.component';
     HttpClientModule,
     ReactiveFormsModule
   ],
-  providers: [],
+  providers: [InstaMedPaymentService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
